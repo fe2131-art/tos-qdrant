@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    image: qdrant/qdrant:1.20.3
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # Qdrant's data directory (upstream's documented default
+      # storage_path ./storage, relative to the /qdrant working
+      # directory): collections, vectors, payloads and the WAL all
+      # live here. Mounting the TOS data folder keeps the database
+      # across restarts and upgrades.
+      - /Volume1/DockerAppData/__APP_ID__/data:/qdrant/storage
+      # Qdrant's snapshots directory (upstream's documented default
+      # snapshots_path ./snapshots): collection snapshots created
+      # through the API live here.
+      - /Volume1/DockerAppData/__APP_ID__/snapshots:/qdrant/snapshots
+    ports:
+      - "18094:6333"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    healthcheck:
+      # Upstream's own readiness endpoint
+      # (src/actix/api/service_api.rs at the v1.20.3 tag): GET
+      # /readyz answers 200 "all shards are ready" while the server
+      # is ready, 503 "some shards are not ready" otherwise. The
+      # image is Debian slim and ships no curl, wget, python3 or nc
+      # — only bash — so the probe is a bash /dev/tcp request using
+      # only tools the image itself provides (no extra tooling, no
+      # invented endpoint).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333; printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3; grep -q '200 OK' <&3"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18094
+    protocol: http

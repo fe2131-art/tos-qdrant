@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Qdrant TOS 7 Docker application.
+# File name MUST be: qdrant.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant 是面向 AI 应用的高性能开源向量数据库与向量搜索引擎。通过 REST API 和内置网页控制台存储、搜索和管理高维向量及负载过滤，所有数据都保存在 NAS 上的应用数据目录中。基于 Qdrant 官方 Docker 镜像（Apache-2.0 许可证）打包。默认不设身份验证：请通过 QDRANT__SERVICE__API_KEY 环境变量设置 API 密钥，或将应用置于可信网络中使用。"
+
+[zh-hk]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant 是面向 AI 應用的高效能開源向量資料庫與向量搜尋引擎。透過 REST API 和內置網頁控制台儲存、搜尋和管理高維向量及負載過濾，所有資料都儲存在 NAS 上的應用資料目錄中。基於 Qdrant 官方 Docker 映像（Apache-2.0 授權）打包。預設不設身份驗證：請透過 QDRANT__SERVICE__API_KEY 環境變數設定 API 金鑰，或將應用置於可信網路中使用。"
+
+[en-us]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[ko-kr]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant는 AI 애플리케이션을 위한 고성능 오픈소스 벡터 데이터베이스이자 벡터 검색 엔진입니다. REST API와 내장 웹 대시보드를 통해 고차원 벡터를 페이로드 필터링과 함께 저장, 검색, 관리할 수 있으며 모든 데이터는 NAS의 앱 데이터 폴더에 저장됩니다. 공식 Qdrant Docker 이미지(Apache-2.0 라이선스)를 기반으로 패키징되었습니다. 기본적으로 인증이 설정되어 있지 않습니다. QDRANT__SERVICE__API_KEY 환경 변수로 API 키를 설정하거나 신뢰할 수 있는 네트워크에서 사용하세요."
+
+[ja-jp]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant は AI アプリケーション向けの高性能なオープンソースのベクトルデータベース兼ベクトル検索エンジンです。REST API と内蔵 Web ダッシュボードで高次元ベクトルをペイロードフィルタ付きで保存・検索・管理でき、すべてのデータは NAS 上のアプリのデータフォルダに保存されます。公式 Qdrant Docker イメージ（Apache-2.0 ライセンス）を基にパッケージ化しました。既定では認証は設定されていません。QDRANT__SERVICE__API_KEY 環境変数で API キーを設定するか、信頼できるネットワークでご利用ください。"
+
+[de-de]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant ist eine leistungsstarke Open-Source-Vektordatenbank und Vektorsuchmaschine für KI-Anwendungen. Speichern, durchsuchen und verwalten Sie hochdimensionale Vektoren mit Payload-Filterung über eine REST-API und ein integriertes Web-Dashboard — alle Daten bleiben im Datenordner der App auf Ihrem NAS. Paketiert aus dem offiziellen Qdrant-Docker-Image (Apache-2.0-Lizenz). Standardmäßig ist keine Authentifizierung eingerichtet: Legen Sie einen API-Schlüssel mit der Umgebungsvariable QDRANT__SERVICE__API_KEY fest oder nutzen Sie die App in einem vertrauenswürdigen Netzwerk."
+
+[fr-fr]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant est une base de données vectorielle et un moteur de recherche vectorielle open source et haute performance pour les applications d'IA. Stockez, recherchez et gérez des vecteurs de grande dimension avec filtrage par payload via une API REST et un tableau de bord Web intégré — toutes les données restent dans le dossier de données de l'application sur votre NAS. Package créé à partir de l'image Docker officielle Qdrant (licence Apache-2.0). Aucune authentification n'est configurée par défaut : définissez une clé API avec la variable d'environnement QDRANT__SERVICE__API_KEY, ou utilisez l'application sur un réseau de confiance."
+
+[it-it]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant è un database vettoriale e un motore di ricerca vettoriale open source ad alte prestazioni per applicazioni di IA. Archivia, cerca e gestisci vettori ad alta dimensionalità con filtraggio dei payload tramite un'API REST e una dashboard Web integrata — tutti i dati restano nella cartella dati dell'app sul tuo NAS. Pacchetto basato sull'immagine Docker ufficiale di Qdrant (licenza Apache-2.0). Per impostazione predefinita non è configurata alcuna autenticazione: imposta una chiave API con la variabile d'ambiente QDRANT__SERVICE__API_KEY oppure usa l'app su una rete fidata."
+
+[es-es]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant es una base de datos vectorial y un motor de búsqueda vectorial de código abierto y alto rendimiento para aplicaciones de IA. Almacena, busca y gestiona vectores de alta dimensión con filtrado por payload a través de una API REST y un panel web integrado — todos los datos permanecen en la carpeta de datos de la aplicación en tu NAS. Empaquetado desde la imagen Docker oficial de Qdrant (licencia Apache-2.0). No hay ninguna autenticación configurada por defecto: establece una clave API con la variable de entorno QDRANT__SERVICE__API_KEY o usa la aplicación en una red de confianza."
+
+[hu-hu]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "A Qdrant egy nagy teljesítményű, nyílt forráskódú vektoriális adatbázis és vektoros keresőmotor MI-alkalmazásokhoz. Tároljon, keressen és kezeljen nagy dimenziójú vektorokat payload-szűréssel egy REST API-n és egy beépített webes irányítópulton keresztül — minden adat az alkalmazás adatmappájában marad a NAS-on. A hivatalos Qdrant Docker-kép (Apache-2.0 licenc) alapján csomagolva. Alapértelmezés szerint nincs hitelesítés beállítva: állítson be API-kulcsot a QDRANT__SERVICE__API_KEY környezeti változóval, vagy használja az alkalmazást megbízható hálózaton."
+
+[pl-pl]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant to wydajna, otwartoźródłowa baza danych wektorowych i silnik wyszukiwania wektorowego dla aplikacji AI. Przechowuj, wyszukuj i zarządzaj wektorami o dużej liczbie wymiarów z filtrowaniem payloadu za pośrednictwem API REST i wbudowanego panelu internetowego — wszystkie dane pozostają w folderze danych aplikacji na Twoim NAS. Spakowano na podstawie oficjalnego obrazu Docker Qdrant (licencja Apache-2.0). Domyślnie nie skonfigurowano uwierzytelniania: ustaw klucz API za pomocą zmiennej środowiskowej QDRANT__SERVICE__API_KEY lub korzystaj z aplikacji w zaufanej sieci."
+
+[tr-tr]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant, yapay zekâ uygulamaları için yüksek performanslı, açık kaynaklı bir vektör veritabanı ve vektör arama motorudur. REST API ve yerleşik web panosu aracılığıyla yük filtrelemeli yüksek boyutlu vektörleri depolayın, arayın ve yönetin — tüm veriler NAS'ınızdaki uygulamanın veri klasöründe kalır. Resmi Qdrant Docker görüntüsünden (Apache-2.0 lisansı) paketlenmiştir. Varsayılan olarak kimlik doğrulama ayarlı değildir: QDRANT__SERVICE__API_KEY ortam değişkeniyle bir API anahtarı belirleyin veya uygulamayı güvenilir bir ağda kullanın."
+
+[ru-ru]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant — высокопроизводительная векторная база данных и поисковая система с открытым исходным кодом для приложений ИИ. Храните, ищите и управляйте многомерными векторами с фильтрацией по полезной нагрузке через REST API и встроенную веб-панель — все данные остаются в папке данных приложения на вашем NAS. Пакет собран из официального Docker-образа Qdrant (лицензия Apache-2.0). По умолчанию аутентификация не настроена: задайте API-ключ переменной окружения QDRANT__SERVICE__API_KEY или используйте приложение в доверенной сети."
+
+[pt-pt]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "O Qdrant é uma base de dados vetorial e um motor de pesquisa vetorial de código aberto e alto desempenho para aplicações de IA. Armazene, pesquise e gira vetores de elevada dimensionalidade com filtragem por payload através de uma API REST e de um painel Web integrado — todos os dados ficam na pasta de dados da aplicação no seu NAS. Empacotado a partir da imagem Docker oficial do Qdrant (licença Apache-2.0). Não existe nenhuma autenticação configurada por predefinição: defina uma chave API com a variável de ambiente QDRANT__SERVICE__API_KEY ou use a aplicação numa rede de confiança."
+
+[cs-cz]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[da-dk]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[nl-nl]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[nb-no]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[sv-se]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[el-gr]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[ro-ro]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[th-th]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[vi-vn]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[id-id]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[ar-sa]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
+
+[he-il]
+name = "Qdrant"
+auth = "__PUBLISHER__"
+descript = "Qdrant is a high-performance, open-source vector database and vector search engine for AI applications. Store, search and manage high-dimensional vectors with payload filtering through a REST API and a built-in web dashboard — all data stays in the app's data folder on your NAS. Packaged from the official Qdrant Docker image (Apache-2.0 license). No authentication is set up by default: set an API key with the QDRANT__SERVICE__API_KEY environment variable, or keep the app on a trusted network."
