@@ -2,34 +2,31 @@ version: "3.8"
 
 services:
   __APP_ID__:
-    image: qdrant/qdrant:1.20.3
+    image: qdrant/qdrant:v1.20.3
     container_name: __APP_ID__
     restart: unless-stopped
+    # The official image defines no non-root user; root affects
+    # only file ownership inside the mounted data folder.
+    user: "0:0"
+    # Volumes: storage (collections, vectors, payloads, WAL) and
+    # snapshots, both under the TOS data folder so the database
+    # survives restarts and upgrades. No comments inside the
+    # volumes/ports sequences (installer line-parser rule).
     volumes:
-      # Qdrant's data directory (upstream's documented default
-      # storage_path ./storage, relative to the /qdrant working
-      # directory): collections, vectors, payloads and the WAL all
-      # live here. Mounting the TOS data folder keeps the database
-      # across restarts and upgrades.
       - /Volume1/DockerAppData/__APP_ID__/data:/qdrant/storage
-      # Qdrant's snapshots directory (upstream's documented default
-      # snapshots_path ./snapshots): collection snapshots created
-      # through the API live here.
       - /Volume1/DockerAppData/__APP_ID__/snapshots:/qdrant/snapshots
     ports:
       - "18094:6333"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
+      # Upstream anonymous usage telemetry is on by default;
+      # disable it so nothing is sent off the NAS.
+      - QDRANT__TELEMETRY_DISABLED=true
+    # Healthcheck probes upstream's /readyz readiness endpoint.
+    # The Debian slim image ships no curl/wget/python3/nc, only
+    # bash, so the probe is a bash /dev/tcp request.
     healthcheck:
-      # Upstream's own readiness endpoint
-      # (src/actix/api/service_api.rs at the v1.20.3 tag): GET
-      # /readyz answers 200 "all shards are ready" while the server
-      # is ready, 503 "some shards are not ready" otherwise. The
-      # image is Debian slim and ships no curl, wget, python3 or nc
-      # — only bash — so the probe is a bash /dev/tcp request using
-      # only tools the image itself provides (no extra tooling, no
-      # invented endpoint).
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333; printf 'GET /readyz HTTP/1.0\r\n\r\n' >&3; grep -q '200 OK' <&3"]
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333; printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
       interval: 30s
       timeout: 10s
       retries: 3
