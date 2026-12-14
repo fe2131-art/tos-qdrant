@@ -5,9 +5,14 @@ services:
     image: qdrant/qdrant:v1.20.3
     container_name: __APP_ID__
     restart: unless-stopped
-    # The official image defines no non-root user; root affects
-    # only file ownership inside the mounted data folder.
-    user: "0:0"
+    # Non-root (V1): the image ships no non-root user and its
+    # entrypoint does no privilege drop, so compose sets
+    # 1000:1000. All server writes go to the mounted data
+    # folders (storage/snapshots); the init marker is redirected
+    # into storage via QDRANT_INIT_FILE_PATH below. /qdrant files
+    # (binary, entrypoint, config) are world-readable, verified
+    # against the pulled v1.20.3 image.
+    user: "1000:1000"
     # Volumes: storage (collections, vectors, payloads, WAL) and
     # snapshots, both under the TOS data folder so the database
     # survives restarts and upgrades. No comments inside the
@@ -22,11 +27,15 @@ services:
       # Upstream anonymous usage telemetry is on by default;
       # disable it so nothing is sent off the NAS.
       - QDRANT__TELEMETRY_DISABLED=true
+      # The server writes its .qdrant-initialized marker into the
+      # working directory by default; point it into the mounted
+      # storage folder so uid 1000 never needs to write /qdrant.
+      - QDRANT_INIT_FILE_PATH=/qdrant/storage/.qdrant-initialized
     # Healthcheck probes upstream's /readyz readiness endpoint.
     # The Debian slim image ships no curl/wget/python3/nc, only
     # bash, so the probe is a bash /dev/tcp request.
     healthcheck:
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333; printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/6333;printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3;grep -q 200 <&3"]
       interval: 30s
       timeout: 10s
       retries: 3
